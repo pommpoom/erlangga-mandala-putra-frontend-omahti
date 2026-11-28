@@ -1,5 +1,13 @@
 /* Global Styles */
 
+@font-face {
+  font-family: "Scotch Text Compressed";
+  src: url("assets/fonts/ScotchTextComp-Bd.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -547,7 +555,6 @@ html {
 }
 
 .testimonial-carousel {
-  /* Exact card widths, three 24px gaps, two buttons and two 12px gaps. */
   width: 1297.2px;
   max-width: calc(100% - 24px);
   height: 420px;
@@ -608,7 +615,7 @@ html {
   color: #8D7664;
 }
 
-/* Overlay the inset shadow so it also appears over the solid placeholder. */
+/* Keep the inset shadow above the placeholder. */
 .testimonial-card::after {
   content: "";
   position: absolute;
@@ -816,7 +823,6 @@ html {
   height: auto;
   max-width: 100%;
   max-height: 174px;
-  /* Fill the title slot while preserving the asset's natural proportions. */
   object-fit: contain;
   object-position: left center;
 }
@@ -855,7 +861,6 @@ html {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 40px;
-  /* Retain a 414px form with the supplied control heights. */
   row-gap: 13.37px;
 }
 
@@ -1169,7 +1174,7 @@ html {
   }
 }
 
-/* Adapt the content below the original 1440px design width. */
+/* Responsive layout */
 @media (max-width: 1439px) {
   .hero__arch {
     left: 50%;
@@ -1217,7 +1222,7 @@ html {
   }
 }
 
-/* Show whole cards; DOM rotation continues to cycle all four testimonials. */
+/* Show whole cards at each breakpoint. */
 @media (max-width: 1323px) {
   .testimonial-carousel {
     width: 1007.2px;

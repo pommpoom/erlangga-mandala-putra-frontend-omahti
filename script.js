@@ -3,7 +3,7 @@
   const active = new Set();
   const easing = "cubic-bezier(0.22, 0.61, 0.36, 1)";
 
-  // Every exit path restores the natural layout, including resize and reduced motion.
+  // Restore layout on completion, resize, or reduced-motion changes.
   const play = (steps, complete) => {
     if (reducedMotion.matches) {
       complete();
@@ -118,7 +118,7 @@
         const clone = card.cloneNode(true);
         clone.removeAttribute("id");
         clone.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
-        // Inline display overrides the responsive nth-child visibility on copies only.
+        // Keep animation copies visible despite responsive nth-child rules.
         clone.style.display = "block";
         clone.style.position = "absolute";
         clone.style.top = "0";
